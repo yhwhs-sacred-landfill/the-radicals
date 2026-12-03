@@ -1,0 +1,97 @@
+\usepackage[
+  paperwidth=7in,paperheight=10in,inner=.75in,outer=.65in,
+  top=.65in,bottom=.72in,headheight=14pt,footskip=24pt
+]{geometry}
+\usepackage{fontspec,needspace,multicol,xcolor,fancyhdr}
+\usepackage[hidelinks,unicode,pdfusetitle]{hyperref}
+\usepackage{accsupp,bookmark}
+
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\newfontface\HanFace{RadicalsHan.otf}[Path=ld/fonts/]
+\newfontface\HanSupplement{RadicalsHanSupplement.ttf}[Path=ld/fonts/]
+\newcommand{\han}[1]{{\HanFace #1}}
+\newcommand{\glyph}[1]{{\HanFace\iffontchar\font\glyphkey{#1}\relax #1\else\HanSupplement #1\fi}}
+\newcommand{\indexglyph}[1]{%
+  \BeginAccSupp{method=pdfstringdef,ActualText={#1}}\glyph{#1}\EndAccSupp{}}
+
+\definecolor{inkred}{HTML}{820000}
+\definecolor{inkblue}{HTML}{214D79}
+\definecolor{quiet}{HTML}{5F5C57}
+\newcommand{\red}[1]{\textcolor{inkred}{#1}}
+\newcommand{\blue}[1]{\textcolor{inkblue}{#1}}
+\newcommand{\quiet}[1]{\textcolor{quiet}{#1}}
+
+\title{The Radicals}
+\hypersetup{pdfsubject={A thousand Chinese and Japanese characters by their parts}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{0}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\sffamily\quiet{THE RADICALS}}
+\fancyhead[LO,RE]{\small\sffamily\quiet{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+
+\makeatletter
+\newcommand{\bookcontents}{%
+  {\fontsize{29}{33}\selectfont Contents\par}%
+  \smallskip
+  \begingroup
+    \setlength{\parskip}{1pt}\small
+    \renewcommand{\l@chapter}[2]{\@dottedtocline{0}{0pt}{0pt}{##1}{##2}}%
+    \@starttoc{toc}%
+  \endgroup}
+\makeatother
+
+\newcommand{\bookchapter}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}%
+  {\raggedright\fontsize{31}{34}\selectfont #1\par}%
+  \medskip}
+\newcommand{\glyphkey}[1]{\directlua{tex.sprint(utf8.codepoint("\luaescapestring{#1}"))}}
+\newcommand{\declareentry}[3]{%
+  \expandafter\def\csname parts-#1\endcsname{#2}%
+  \expandafter\def\csname cue-#1\endcsname{#3}%
+}
+\newcommand{\parts}[1]{\csname parts-\glyphkey{#1}\endcsname}
+\newcommand{\cue}[1]{\csname cue-\glyphkey{#1}\endcsname}
+\newcommand{\piece}[1]{\hyperlink{shape-\glyphkey{#1}}{\glyph{#1}}}
+\newcommand{\formof}[1]{\quiet{\textasciitilde}\,\piece{#1}}
+\newcommand{\fromform}[1]{\quiet{\symbol{"2190}}\,\piece{#1}}
+\newcommand{\attested}{\blue{\raisebox{.52ex}{\tiny\textbullet}}}
+
+\newcommand{\studyentry}[4]{%
+  \par\Needspace{34pt}%
+  \noindent
+  \makebox[2.4em][l]{\footnotesize\sffamily\quiet{#1}}%
+  \makebox[3.3em][l]{\fontsize{25}{28}\selectfont\piece{#2}}%
+  \begin{minipage}[c]{\dimexpr\linewidth-5.7em\relax}
+    \setlength{\parskip}{0pt}\raggedright
+    \textbf{#3}\par
+    {\small\red{#4}\par}%
+  \end{minipage}\par}
+
+\newcommand{\indexentry}[2]{%
+  \noindent
+  \parbox[c][15pt][c]{\columnwidth}{%
+    \hypertarget{shape-\glyphkey{#1}}{}%
+    \makebox[1.55em][l]{{\fontsize{13}{14}\selectfont\indexglyph{#1}}}%
+    \makebox[.52em][l]{#2}%
+    {\fontsize{8.7}{9}\selectfont\parts{#1}}%
+    \enspace{\fontsize{8.1}{9}\selectfont\quiet{\cue{#1}}}%
+  }\par}
+
+\newenvironment{lookup}{%
+  \setlength{\columnsep}{14pt}\setlength{\parskip}{0pt}%
+  \begin{multicols}{2}\raggedcolumns
+}{\end{multicols}}
+
+\newcommand{\frompage}[3]{%
+  \par\Needspace{3\baselineskip}\smallskip
+  {\Large\blue{\han{#1}}}\quad #2\par
+  {\small\quiet{#3}\par}}
