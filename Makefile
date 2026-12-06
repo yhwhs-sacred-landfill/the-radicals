@@ -15,8 +15,8 @@ TABLES := $(wildcard assembly/*.tsv)
 TEX := ld/the-radicals.tex ld/layout.tex $(wildcard ld/chapters/*.tex)
 FONTS := $(wildcard ld/fonts/*.otf ld/fonts/*.ttf)
 
-.PHONY: open pdf build
-open: pdf
+.PHONY: open open-pdf pdf build
+open open-pdf: pdf
 	$(OPEN) "$(CURDIR)/$(PDF)"
 
 pdf build: $(PDF)
