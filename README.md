@@ -5,9 +5,9 @@ keyword with a short cue for recalling the written form. The lessons place
 reusable parts before their compounds and group related forms such as
 國 and 国.
 
-Run `make` to build and open the book, or `make pdf` to build without a
-viewer. LuaLaTeX, latexmk, and Python 3.9+ build [the PDF](build/the-radicals.pdf)
-using the bundled Han fonts.
+Run `make` or `make pdf` to build and open the book. Use `make build` to
+prepare it for installation. LuaLaTeX, latexmk, and Python 3.9+ build
+[the PDF](build/the-radicals.pdf) using the bundled Han fonts.
 
 `make install` copies the PDF and study data into the selected `PREFIX`,
 which defaults to `~/.global`. `make develop` links the same outputs to

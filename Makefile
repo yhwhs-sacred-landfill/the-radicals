@@ -17,9 +17,11 @@ FONTS := $(wildcard ld/fonts/*.otf ld/fonts/*.ttf)
 
 .PHONY: open open-pdf pdf build
 open open-pdf: pdf
+
+pdf: build
 	$(OPEN) "$(CURDIR)/$(PDF)"
 
-pdf build: $(PDF)
+build: $(PDF)
 
 $(PDF): $(INDEX) $(TEX) $(FONTS)
 	@mkdir -p "$(TEXMFCACHE)" "$(TEXMFVAR)"
